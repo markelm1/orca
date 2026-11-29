@@ -54,6 +54,7 @@ export function useMobileTasksRuntimeHydration(
     client,
     connState,
     defaultLinearTeamSelectionRef,
+    giteaTasksSupported,
     hostId,
     resetGitHubItemsState,
     setActionItem,
@@ -111,7 +112,8 @@ export function useMobileTasksRuntimeHydration(
       filterAvailableTaskProviders(preferredProviders, {
         gitlabInstalled: hydration.glabInstalled,
         linearConnected: linearIsConnected
-      })
+      }),
+      { giteaListed: giteaTasksSupported }
     )
     const nextVisibleProviders =
       preferredProviders.includes('linear') && !availableProviders.includes('linear')

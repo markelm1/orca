@@ -233,6 +233,8 @@ export function readTaskList(
 type TaskListInput = Pick<
   ProviderLoadActionsModel,
   | 'appliedQuery'
+  | 'giteaFilter'
+  | 'giteaView'
   | 'githubKind'
   | 'githubMode'
   | 'linearConnected'

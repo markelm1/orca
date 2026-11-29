@@ -6703,6 +6703,9 @@
     },
     "tabs": {
       "forYou": "與你相關"
+    },
+    "taskListRead": {
+      "giteaLoadFailed": "無法載入 Gitea 任務"
     }
   },
   "terminal": {
