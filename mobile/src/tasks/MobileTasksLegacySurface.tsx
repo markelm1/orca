@@ -98,6 +98,7 @@ export function MobileTasksLegacySurface({
     taskUiReady,
     tasksView,
     toggleGitHubStatus,
+    toggleGiteaStatus,
     toggleGitLabStatus
   } = screen
   const { githubProjectTable } = projectBoard
@@ -376,6 +377,10 @@ export function MobileTasksLegacySurface({
             if (pendingHostedStateChange.source === 'task') {
               if (pendingHostedStateChange.item.provider === 'gitlab') {
                 void toggleGitLabStatus(pendingHostedStateChange.item)
+                return
+              }
+              if (pendingHostedStateChange.item.provider === 'gitea') {
+                void toggleGiteaStatus(pendingHostedStateChange.item)
                 return
               }
               void toggleGitHubStatus(pendingHostedStateChange.item)
