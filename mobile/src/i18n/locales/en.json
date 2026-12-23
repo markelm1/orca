@@ -6181,8 +6181,7 @@
       "noMergedPullRequests": "No merged pull requests",
       "noOpenIssues": "No open issues",
       "noOpenPullRequests": "No open pull requests",
-      "nothingForYou": "Nothing assigned to you",
-      "noGiteaTasks": "No Gitea tasks"
+      "nothingForYou": "Nothing assigned to you"
     },
     "tasksCreateDrawers": {
       "repository": "Repository",
@@ -6297,7 +6296,8 @@
       "updateLinearIssueFailed": "Failed to update Linear issue",
       "updateReviewThreadFailed": "Failed to update review thread",
       "updateViewedStateFailed": "Failed to update viewed state",
-      "openWorkspace": "Open workspace"
+      "openWorkspace": "Open workspace",
+      "updateGiteaItemFailed": "Failed to update Gitea item"
     },
     "itemDetailContent": {
       "description": "Description",
@@ -6380,12 +6380,7 @@
       "issues": "Issues",
       "repository": "Repository",
       "newest": "Newest",
-      "pullRequests": "Pull requests",
-      "giteaOpenDescription": "Open issues and pull requests",
-      "giteaAssignedDescription": "Open issues and pull requests assigned to you",
-      "giteaCreatedDescription": "Open issues and pull requests you created",
-      "giteaClosedDescription": "Closed issues and pull requests",
-      "giteaDescription": "Issues and pull requests"
+      "pullRequests": "Pull requests"
     },
     "projectComments": {
       "comments_one": "{{count}} comment",

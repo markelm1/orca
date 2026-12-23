@@ -121,6 +121,7 @@ export type GiteaTaskWorkItem = {
   state: 'open' | 'closed' | 'merged'
   draft: boolean
   url: string
+  createdAt?: string
   updatedAt: string
   author: string | null
   repoId: string

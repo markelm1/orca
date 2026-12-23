@@ -6229,7 +6229,8 @@
       "updateLinearIssueFailed": "更新 Linear 議題失敗",
       "updateReviewThreadFailed": "更新審查討論串失敗",
       "updateViewedStateFailed": "更新已檢視狀態失敗",
-      "openWorkspace": "開啟工作區"
+      "openWorkspace": "開啟工作區",
+      "updateGiteaItemFailed": "更新 Gitea 項目失敗"
     },
     "itemDetailContent": {
       "checks": "檢查項目",
