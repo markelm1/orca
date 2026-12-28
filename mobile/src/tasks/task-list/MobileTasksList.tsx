@@ -6,6 +6,7 @@ import { spacing, type } from '../../theme/mobile-theme'
 import { themedStyleSheet, useThemedStyles } from '../../theme/themed-styles'
 import type { TaskItem, TaskListEntry } from '../mobile-tasks-project-workspace-types'
 import type { ConnectionPresentationModel } from '../screen-state/use-mobile-tasks-connection-presentation'
+import type { WorkspaceCreation } from '../workspace-creation/use-workspace-creation'
 import { renderMobileTasksListState } from './mobile-tasks-list-state'
 import { TaskListRow } from './TaskListRow'
 import { useSteadyEntries } from './use-steady-entries'
@@ -47,6 +48,7 @@ function Heading({ title, count, first }: { title: string; count?: number; first
 export function MobileTasksList(props: {
   model: ConnectionPresentationModel
   bottomBarHeight: number
+  openWorkspaceCreate: WorkspaceCreation['openWorkspaceCreate']
 }) {
   const { model, bottomBarHeight } = props
   const listState = renderMobileTasksListState(
@@ -75,10 +77,12 @@ export function MobileTasksList(props: {
 
 function TaskRows({
   model,
-  bottomBarHeight
+  bottomBarHeight,
+  openWorkspaceCreate
 }: {
   model: ConnectionPresentationModel
   bottomBarHeight: number
+  openWorkspaceCreate: WorkspaceCreation['openWorkspaceCreate']
 }) {
   const styles = useThemedStyles(stylesSheet)
   const {
@@ -96,7 +100,6 @@ function TaskRows({
     listsGitHub,
     loadMoreTaskStreams,
     loading,
-    openWorkspaceCreate,
     refreshTasks,
     refreshing,
     retryGitHubPage,
