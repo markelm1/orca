@@ -1,3 +1,4 @@
+import type { SmartWorkspaceGiteaItem } from '#shared/gitea/gitea-workspace-source-item'
 import { useEffect, useMemo } from 'react'
 import { CaseSensitive, LoaderCircle, Search } from 'lucide-react'
 import { parseGitHubIssueOrPRLink } from '../../../../../shared/github/repositories/links'
@@ -13,8 +14,7 @@ import {
   buildSmartWorkspaceSourceRows,
   getVisibleBranchResults,
   getVisibleHeldProviderResults,
-  isBlockingTaskUrlResolution,
-  type SmartWorkspaceGiteaItem
+  isBlockingTaskUrlResolution
 } from '../../../../../shared/new-workspace/smart-workspace-source-results'
 import { isSmartWorkspaceSourceQueryWithinLimit } from '../../../../../shared/new-workspace/smart-workspace-source-query'
 import {
