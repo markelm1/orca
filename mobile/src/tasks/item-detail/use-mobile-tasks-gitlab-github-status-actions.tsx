@@ -351,7 +351,13 @@ export function useMobileTasksGitlabGithubStatusActions<
     },
     [claimPublication, client, detailPayload, captureTaskListRefresh, tryBeginMutation]
   )
-  return { ...model, toggleGitHubStatus, toggleGitLabStatus, updateGitHubIssueMetadata }
+  return {
+    ...model,
+    toggleGitHubStatus,
+    toggleGitLabStatus,
+    toggleGiteaStatus,
+    updateGitHubIssueMetadata
+  }
 }
 
 export type GitlabGithubStatusActionsModel = ItemDetailMetadataEffectsModel &

@@ -37541,5 +37541,39 @@
     "alreadyOpen": "이 파일은 해당 워크스페이스에 이미 열려 있습니다.",
     "failed": "탭을 해당 워크스페이스로 옮기지 못했습니다.",
     "otherHost": "탭은 같은 호스트의 워크스페이스 간에만 옮길 수 있습니다."
+  },
+  "gitea": {
+    "status": {
+      "added": "추가됨",
+      "modified": "수정됨",
+      "deleted": "삭제됨",
+      "renamed": "이름 변경됨",
+      "copied": "복사됨",
+      "changed": "변경됨",
+      "open": "열림",
+      "closed": "닫힘",
+      "merged": "병합됨",
+      "draft": "초안",
+      "pending": "보류 중",
+      "success": "성공",
+      "failure": "실패",
+      "error": "오류",
+      "warning": "경고",
+      "merge": "병합",
+      "squash": "스쿼시 및 병합",
+      "rebase": "리베이스 후 병합",
+      "cancelled": "취소됨",
+      "skipped": "건너뜀",
+      "running": "실행 중"
+    },
+    "errors": {
+      "loadPullRequest": "일부 풀 리퀘스트 데이터를 불러오지 못했습니다."
+    },
+    "readFailed": {
+      "retry": "다시 시도",
+      "comments": "댓글을 불러오지 못했습니다.",
+      "reviewComments": "줄 댓글을 불러오지 못했습니다.",
+      "files": "변경된 파일을 불러오지 못했습니다."
+    }
   }
 }

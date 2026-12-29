@@ -38283,5 +38283,39 @@
     "alreadyOpen": "Este arquivo já está aberto nesse espaço de trabalho.",
     "failed": "Não foi possível mover a aba para esse espaço de trabalho.",
     "otherHost": "As abas só podem ser movidas entre espaços de trabalho do mesmo host."
+  },
+  "gitea": {
+    "status": {
+      "added": "Adicionado",
+      "modified": "Modificado",
+      "deleted": "Excluído",
+      "renamed": "Renomeado",
+      "copied": "Copiado",
+      "changed": "Alterado",
+      "open": "Aberto",
+      "closed": "Fechado",
+      "merged": "Mergeado",
+      "draft": "Rascunho",
+      "pending": "Pendente",
+      "success": "Sucesso",
+      "failure": "Falha",
+      "error": "Erro",
+      "warning": "Aviso",
+      "merge": "Merge",
+      "squash": "Squash e merge",
+      "rebase": "Rebase e merge",
+      "cancelled": "Cancelado",
+      "skipped": "Ignorado",
+      "running": "Em execução"
+    },
+    "errors": {
+      "loadPullRequest": "Não foi possível carregar alguns dados do pull request."
+    },
+    "readFailed": {
+      "retry": "Tentar novamente",
+      "comments": "Não foi possível carregar os comentários.",
+      "reviewComments": "Não foi possível carregar os comentários de linha.",
+      "files": "Não foi possível carregar os arquivos alterados."
+    }
   }
 }

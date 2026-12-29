@@ -38273,5 +38273,39 @@
     "alreadyOpen": "Ce fichier est déjà ouvert dans cet espace de travail.",
     "failed": "Impossible de déplacer l’onglet vers cet espace de travail.",
     "otherHost": "Les onglets ne peuvent être déplacés qu’entre des espaces de travail du même hôte."
+  },
+  "gitea": {
+    "status": {
+      "added": "Ajouté",
+      "modified": "Modifié",
+      "deleted": "Supprimé",
+      "renamed": "Renommé",
+      "copied": "Copié",
+      "changed": "Modifié",
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "merged": "Fusionné",
+      "draft": "Brouillon",
+      "pending": "En attente",
+      "success": "Réussite",
+      "failure": "Échec",
+      "error": "Erreur",
+      "warning": "Avertissement",
+      "merge": "Fusionner",
+      "squash": "Squasher et merger",
+      "rebase": "Rebaser et fusionner",
+      "cancelled": "Annulé",
+      "skipped": "Ignoré",
+      "running": "En cours"
+    },
+    "errors": {
+      "loadPullRequest": "Certaines données de la pull request n’ont pas pu être chargées."
+    },
+    "readFailed": {
+      "retry": "Réessayer",
+      "comments": "Impossible de charger les commentaires.",
+      "reviewComments": "Impossible de charger les commentaires de ligne.",
+      "files": "Impossible de charger les fichiers modifiés."
+    }
   }
 }

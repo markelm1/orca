@@ -206,7 +206,8 @@ export function MobileTasksLegacySurface({
             boardScreen,
             setProjectRowItem,
             colorScheme,
-            bottomBarHeight
+            bottomBarHeight,
+            workspaceCreation.openWorkspaceCreate
           )}
 
           {renderMobileTasksSearchControl(boardScreen, setBottomBarHeight)}

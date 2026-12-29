@@ -37622,5 +37622,39 @@
     "alreadyOpen": "This file is already open in that workspace.",
     "failed": "Could not move the tab to that workspace.",
     "otherHost": "Tabs can only move between workspaces on the same host."
+  },
+  "gitea": {
+    "status": {
+      "added": "Added",
+      "modified": "Modified",
+      "deleted": "Deleted",
+      "renamed": "Renamed",
+      "copied": "Copied",
+      "changed": "Changed",
+      "open": "Open",
+      "closed": "Closed",
+      "merged": "Merged",
+      "draft": "Draft",
+      "pending": "Pending",
+      "success": "Success",
+      "failure": "Failure",
+      "error": "Error",
+      "warning": "Warning",
+      "merge": "Merge",
+      "squash": "Squash and merge",
+      "rebase": "Rebase and merge",
+      "cancelled": "Cancelled",
+      "skipped": "Skipped",
+      "running": "Running"
+    },
+    "errors": {
+      "loadPullRequest": "Some pull request data could not be loaded."
+    },
+    "readFailed": {
+      "retry": "Retry",
+      "comments": "Couldn't load comments.",
+      "reviewComments": "Couldn't load line comments.",
+      "files": "Couldn't load changed files."
+    }
   }
 }
