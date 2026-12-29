@@ -1,0 +1,156 @@
+name: Gitea test build
+
+# Unofficial, unsigned build of stablyai/orca#48552 for testers. Lives only on this fork branch.
+on:
+  push:
+    branches: ['test-build/gitea-48552']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  server-linux:
+    uses: ./.github/workflows/orca-server-artifact.yml
+    with:
+      ref: ${{ github.sha }}
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    env:
+      ORCA_BACKGROUND_LAUNCH: '1'
+      ORCA_TELEMETRY_DISABLED: '1'
+      ORCA_CI_MAIN_SOURCEMAPS: '0'
+      NODE_OPTIONS: --max-old-space-size=4096
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --global checkout.workers 0
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # A test build must never replace itself with the official release.
+      - name: Turn off app updates
+        run: |
+          set -euo pipefail
+          files=$(grep -rlE '(app|environment)\.isPackaged\b' src/main/updater --include='*.ts' --exclude='*.test.ts')
+          sed -i -E 's/\bapp\.isPackaged\b/false/g; s/\benvironment\.isPackaged\(\)/false/g' $files
+          git diff --stat
+
+      - uses: ./.github/actions/install-node-dependencies
+        id: deps
+      - uses: ./.github/actions/prepare-native-runtime
+        with:
+          native-runtime: node
+          node-version: ${{ steps.deps.outputs.node-version }}
+          persist-native-cache: 'false'
+      - uses: ./.github/actions/build-mobile-web-bundle
+
+      - name: Build Windows helpers
+        run: |
+          set -euo pipefail
+          node config/scripts/native-build/windows/build-windows-agent-hook.mjs
+          node config/scripts/native-build/windows/build-windows-cli-launcher.mjs
+          node config/scripts/native-build/build-orca-terminal-host.mjs
+          node config/scripts/native-build/build-orca-sidecar.mjs
+
+      - name: Build the app
+        run: |
+          set -euo pipefail
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/remote-host-build/wsl-guest/build-wsl-guest.mjs
+          node config/scripts/cli-build/build-cli.mjs
+          pnpm run prepare:cli-output
+          pnpm run build:native
+          node config/scripts/development/launch/run-electron-vite-targets-in-parallel.mjs
+          pnpm run verify:built-skills-cli
+          pnpm run build:web-from-renderer
+
+      - uses: ./.github/actions/prepare-native-runtime
+        with:
+          native-runtime: electron
+          node-version: ${{ steps.deps.outputs.node-version }}
+          persist-native-cache: 'false'
+
+      - name: Package the unpacked app
+        env:
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          ORCA_BUILD_COMMIT: ${{ github.sha }}
+        run: pnpm exec electron-builder --config config/electron-builder.config.cjs --dir --publish never
+
+      - name: Smoke the packaged CLI and terminal
+        run: |
+          set -euo pipefail
+          node config/scripts/desktop-distribution/runtime-verification/smoke-packaged-cli.mjs --app-dir=dist/win-unpacked
+          pnpm run smoke:windows-pty-native-capability -- --exe=dist/win-unpacked/Orca.exe
+
+      # The launcher keeps the tester's installed Orca profile out of reach.
+      - name: Zip with a separate-profile launcher
+        run: |
+          set -euo pipefail
+          printf '@echo off\r\nstart "" "%%~dp0Orca.exe" --user-data-dir="%%LOCALAPPDATA%%\\orca-gitea-test"\r\n' > dist/win-unpacked/start-gitea-test.cmd
+          cat dist/win-unpacked/start-gitea-test.cmd
+          mv dist/win-unpacked dist/orca-gitea-test
+          (cd dist && 7z a -tzip -mx=5 orca-gitea-test-windows-x64.zip orca-gitea-test >/dev/null)
+          (cd dist && sha256sum orca-gitea-test-windows-x64.zip | tee orca-gitea-test-windows-x64.zip.sha256)
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: orca-gitea-test-windows-x64
+          path: |
+            dist/orca-gitea-test-windows-x64.zip
+            dist/orca-gitea-test-windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Start the app on its own profile
+        env:
+          SMOKE_DIR: ${{ runner.temp }}\smoke
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/smoke"
+          cat > gitea-test-smoke.mjs <<'JS'
+          import { spawn } from 'node:child_process'
+          import { existsSync, readdirSync } from 'node:fs'
+          import { join, resolve } from 'node:path'
+          import { chromium } from 'playwright-core'
+          const out = process.env.SMOKE_DIR
+          const profile = join(out, 'profile')
+          const roaming = () => readdirSync(process.env.APPDATA).filter((name) => /orca/i.test(name))
+          const before = roaming()
+          const app = spawn(
+            resolve('dist/orca-gitea-test/Orca.exe'),
+            [`--user-data-dir=${profile}`, '--remote-debugging-port=9333'],
+            { stdio: 'inherit' }
+          )
+          let exited = null
+          app.on('exit', (code) => (exited = code))
+          let browser
+          for (let i = 0; i < 60 && !browser && exited === null; i++) {
+            await new Promise((done) => setTimeout(done, 2000))
+            browser = await chromium.connectOverCDP('http://127.0.0.1:9333').catch(() => undefined)
+          }
+          if (!browser) throw new Error(`no renderer; exit code ${exited}`)
+          await new Promise((done) => setTimeout(done, 20000))
+          const pages = browser.contexts().flatMap((context) => context.pages())
+          for (const [index, page] of pages.entries()) {
+            const text = await page.evaluate(() => document.body.innerText.slice(0, 400))
+            console.log(`page ${index}: ${page.url()}\n${text}`)
+            await page.screenshot({ path: join(out, `page-${index}.png`), timeout: 30000 }).catch((e) => console.log(e.message))
+          }
+          console.log('own profile created:', existsSync(profile), '| roaming before/after:', before, roaming())
+          if (pages.length === 0 || exited !== null) throw new Error(`pages ${pages.length}, exit ${exited}`)
+          process.exit(0)
+          JS
+          node gitea-test-smoke.mjs
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-start-check
+          path: ${{ runner.temp }}/smoke/*.png
+          if-no-files-found: ignore
+          retention-days: 7
